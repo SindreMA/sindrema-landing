@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%238b5cf6'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='20' font-weight='700' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#08080c}
+a{text-decoration:none;color:inherit}
+input{font-family:inherit}
+::selection{background:rgba(139,92,246,.4);color:#fff}
+[data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .85s cubic-bezier(.22,1,.36,1),transform .85s cubic-bezier(.22,1,.36,1)}
+[data-reveal][data-in]{opacity:1;transform:none}
+[data-d="1"]{transition-delay:.06s}[data-d="2"]{transition-delay:.12s}[data-d="3"]{transition-delay:.18s}[data-d="4"]{transition-delay:.24s}[data-d="5"]{transition-delay:.3s}[data-d="6"]{transition-delay:.36s}
+@keyframes floaty{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.12)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+::-webkit-scrollbar{width:11px;height:11px}::-webkit-scrollbar-track{background:#0b0b11}::-webkit-scrollbar-thumb{background:#26263a;border-radius:6px;border:2px solid #0b0b11}::-webkit-scrollbar-thumb:hover{background:#3a3a55}
+@media(max-width:760px){.navlinks{display:none!important}}
+</style>
+</helmet>
+<div ref="{{ rootRef }}" id="top" style="--ac: {{ accent }}; background:#08080c; color:#e9e9f2; font-family:'Geist',system-ui,sans-serif; min-height:100vh; overflow-x:hidden; -webkit-font-smoothing:antialiased; position:relative">
+
+<nav style="position:sticky; top:0; z-index:60; backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); background:rgba(8,8,12,.72); border-bottom:1px solid rgba(255,255,255,.06)">
+  <div style="max-width:1180px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:15px 32px">
+    <a href="#top" style="display:flex; align-items:center; gap:12px">
+      <span style="width:34px; height:34px; border-radius:9px; background:linear-gradient(135deg,var(--ac,#8b5cf6),#6d28d9); display:grid; place-items:center; font-family:'Geist Mono',monospace; font-weight:700; font-size:17px; color:#fff; box-shadow:0 4px 18px rgba(139,92,246,.45)">S</span>
+      <span style="font-family:'Geist Mono',monospace; font-size:14px; color:#cdcde0">@sindrema</span>
+    </a>
+    <div class="navlinks" style="display:flex; align-items:center; gap:32px; font-size:14.5px; color:#a3a3b6">
+      <a href="#work" style="transition:color .2s" style-hover="color:#fff">Work</a>
+      <a href="#platform" style="transition:color .2s" style-hover="color:#fff">Platform</a>
+      <a href="#oss" style="transition:color .2s" style-hover="color:#fff">Open Source</a>
+      <a href="#experience" style="transition:color .2s" style-hover="color:#fff">Experience</a>
+      <a href="#archive" style="transition:color .2s" style-hover="color:#fff">Archive</a>
+    </div>
+    <a href="https://github.com/sindrema" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:8px; font-family:'Geist Mono',monospace; font-size:13px; color:#e9e9f2; padding:9px 16px; border:1px solid rgba(255,255,255,.12); border-radius:999px; transition:all .2s" style-hover="border-color:var(--ac,#8b5cf6); background:rgba(139,92,246,.1)">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
+      GitHub
+    </a>
+  </div>
+</nav>
+
+<sc-if value="{{ hv1 }}" hint-placeholder-val="{{ true }}">
+<header style="position:relative; overflow:hidden; padding:clamp(78px,11vw,150px) 32px 96px">
+  <div style="position:absolute; left:50%; top:34%; width:760px; height:760px; max-width:120vw; background:radial-gradient(circle, rgba(139,92,246,.28), rgba(109,40,217,.07) 42%, transparent 68%); transform:translate(-50%,-50%); animation:floaty 11s ease-in-out infinite; pointer-events:none; filter:blur(8px)"></div>
+  <div style="position:relative; max-width:920px; margin:0 auto; text-align:center">
+    <div style="display:inline-flex; align-items:center; gap:9px; font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.06em; color:#bcb4e8; background:rgba(139,92,246,.1); border:1px solid rgba(139,92,246,.28); padding:8px 16px; border-radius:999px; margin-bottom:30px">
+      <span style="width:7px; height:7px; border-radius:50%; background:#34d399; box-shadow:0 0 8px #34d399"></span>Full-stack Developer · Self-hoster
+    </div>
+    <h1 style="font-size:clamp(52px,9.5vw,116px); line-height:.94; font-weight:800; letter-spacing:-.04em; margin:0 0 22px; background:linear-gradient(180deg,#fff 30%,#b9b9cc); -webkit-background-clip:text; background-clip:text; color:transparent">Sindre</h1>
+    <p style="font-family:'Geist Mono',monospace; font-size:clamp(14px,1.7vw,17px); color:#9a9ab0; margin:0 0 26px; letter-spacing:.02em">@sindrema &nbsp;·&nbsp; Bergen, Norway</p>
+    <p style="font-size:clamp(20px,2.6vw,30px); font-weight:500; color:#ededf5; margin:0 auto 16px; max-width:640px; line-height:1.3">I make useful stuff sometimes&nbsp;<span style="color:var(--ac,#8b5cf6)">:&nbsp;)</span></p>
+    <p style="font-size:clamp(16px,1.9vw,19px); color:#9c9cb2; margin:0 auto 40px; max-width:620px; line-height:1.6; text-wrap:pretty">Back-end &amp; full-stack dev by day. By night I ship my own products and run them on a self-hosted Kubernetes cluster I operate end to end.</p>
+    <div style="display:flex; flex-wrap:wrap; gap:14px; justify-content:center">
+      <a href="#work" style="display:inline-flex; align-items:center; gap:9px; background:var(--ac,#8b5cf6); color:#fff; font-weight:600; font-size:15.5px; padding:14px 26px; border-radius:11px; box-shadow:0 8px 28px rgba(139,92,246,.4); transition:transform .2s, box-shadow .2s" style-hover="transform:translateY(-3px); box-shadow:0 14px 38px rgba(139,92,246,.55)">View selected work →</a>
+      <a href="https://sindrema.com" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:9px; color:#e9e9f2; font-weight:500; font-size:15.5px; padding:14px 26px; border-radius:11px; border:1px solid rgba(255,255,255,.14); transition:all .2s" style-hover="border-color:rgba(255,255,255,.35); background:rgba(255,255,255,.04)">sindrema.com</a>
+    </div>
+  </div>
+  <div style="position:relative; max-width:980px; margin:72px auto 0; display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:18px">
+    <div data-reveal style="text-align:center; padding:26px 16px; border:1px solid rgba(255,255,255,.07); border-radius:16px; background:rgba(255,255,255,.02)">
+      <div style="font-size:clamp(40px,5vw,58px); font-weight:800; letter-spacing:-.03em; color:#fff"><span data-count="114">114</span></div>
+      <div style="font-family:'Geist Mono',monospace; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:#8a8aa0; margin-top:6px">public repos</div>
+    </div>
+    <div data-reveal data-d="1" style="text-align:center; padding:26px 16px; border:1px solid rgba(255,255,255,.07); border-radius:16px; background:rgba(255,255,255,.02)">
+      <div style="font-size:clamp(40px,5vw,58px); font-weight:800; letter-spacing:-.03em; color:#fff"><span data-count="80" data-suffix="+">80+</span></div>
+      <div style="font-family:'Geist Mono',monospace; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:#8a8aa0; margin-top:6px">services self-hosted</div>
+    </div>
+    <div data-reveal data-d="2" style="text-align:center; padding:26px 16px; border:1px solid rgba(255,255,255,.07); border-radius:16px; background:rgba(255,255,255,.02)">
+      <div style="font-size:clamp(40px,5vw,58px); font-weight:800; letter-spacing:-.03em; color:#fff"><span data-count="10" data-suffix="+">10+</span></div>
+      <div style="font-family:'Geist Mono',monospace; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:#8a8aa0; margin-top:6px">languages shipped</div>
+    </div>
+    <div data-reveal data-d="3" style="text-align:center; padding:26px 16px; border:1px solid rgba(255,255,255,.07); border-radius:16px; background:rgba(255,255,255,.02)">
+      <div style="font-size:clamp(40px,5vw,58px); font-weight:800; letter-spacing:-.03em; color:var(--ac,#8b5cf6)">2014</div>
+      <div style="font-family:'Geist Mono',monospace; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:#8a8aa0; margin-top:6px">building since</div>
+    </div>
+  </div>
+</header>
+</sc-if>
+
+<sc-if value="{{ hv2 }}" hint-placeholder-val="{{ false }}">
+<header style="position:relative; overflow:hidden; padding:clamp(60px,8vw,110px) 32px 96px">
+  <div style="position:absolute; right:-5%; top:20%; width:620px; height:620px; max-width:90vw; background:radial-gradient(circle, rgba(139,92,246,.26), transparent 66%); pointer-events:none; filter:blur(6px)"></div>
+  <div style="position:relative; max-width:1180px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(360px,1fr)); gap:56px; align-items:center">
+    <div>
+      <div style="display:inline-flex; align-items:center; gap:9px; font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.06em; color:#bcb4e8; background:rgba(139,92,246,.1); border:1px solid rgba(139,92,246,.28); padding:8px 16px; border-radius:999px; margin-bottom:28px">
+        <span style="width:7px; height:7px; border-radius:50%; background:#34d399; box-shadow:0 0 8px #34d399"></span>Bergen, Norway
+      </div>
+      <h1 style="font-size:clamp(50px,8vw,94px); line-height:.95; font-weight:800; letter-spacing:-.04em; margin:0 0 18px; color:#fff">Sindre</h1>
+      <p style="font-size:clamp(19px,2.4vw,26px); font-weight:500; color:#cfcfdd; margin:0 0 16px">Full-stack Developer &amp; self-hoster</p>
+      <p style="font-size:clamp(16px,1.9vw,18px); color:#9c9cb2; margin:0 0 36px; max-width:480px; line-height:1.6; text-wrap:pretty">Back-end &amp; full-stack by day; by night I ship my own products and run them on a Kubernetes cluster I operate end to end.</p>
+      <div style="display:flex; flex-wrap:wrap; gap:13px">
+        <a href="#work" style="display:inline-flex; align-items:center; gap:9px; background:var(--ac,#8b5cf6); color:#fff; font-weight:600; font-size:15px; padding:13px 24px; border-radius:11px; box-shadow:0 8px 28px rgba(139,92,246,.4); transition:transform .2s" style-hover="transform:translateY(-3px)">View work →</a>
+        <a href="https://github.com/sindrema" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:9px; color:#e9e9f2; font-weight:500; font-size:15px; padding:13px 24px; border-radius:11px; border:1px solid rgba(255,255,255,.14); transition:all .2s" style-hover="border-color:rgba(255,255,255,.35)">GitHub</a>
+      </div>
+    </div>
+    <div style="border:1px solid rgba(255,255,255,.1); border-radius:16px; background:#0d0d15; box-shadow:0 30px 80px rgba(0,0,0,.5); overflow:hidden">
+      <div style="display:flex; align-items:center; gap:8px; padding:14px 16px; border-bottom:1px solid rgba(255,255,255,.07); background:rgba(255,255,255,.02)">
+        <span style="width:11px; height:11px; border-radius:50%; background:#ff5f57"></span>
+        <span style="width:11px; height:11px; border-radius:50%; background:#febc2e"></span>
+        <span style="width:11px; height:11px; border-radius:50%; background:#28c840"></span>
+        <span style="margin-left:8px; font-family:'Geist Mono',monospace; font-size:12px; color:#7a7a90">sindrema@cluster:~</span>
+      </div>
+      <div style="padding:22px; font-family:'Geist Mono',monospace; font-size:14px; line-height:2; color:#c9c9da">
+        <div><span style="color:var(--ac,#8b5cf6)">$</span> whoami</div>
+        <div style="color:#8a8aa0">sindre — bergen, norway</div>
+        <div><span style="color:var(--ac,#8b5cf6)">$</span> kubectl get deploy -A | wc -l</div>
+        <div style="color:#34d399">80+ <span style="color:#8a8aa0">running</span></div>
+        <div><span style="color:var(--ac,#8b5cf6)">$</span> cat focus.txt</div>
+        <div style="color:#8a8aa0">back-end by day · ships products by night</div>
+        <div><span style="color:var(--ac,#8b5cf6)">$</span> <span style="display:inline-block; width:9px; height:18px; background:var(--ac,#8b5cf6); vertical-align:-3px; animation:pulse 1.1s steps(1) infinite"></span></div>
+      </div>
+    </div>
+  </div>
+  <div style="position:relative; max-width:1180px; margin:64px auto 0; display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:18px">
+    <div data-reveal style="padding:24px 22px; border:1px solid rgba(255,255,255,.07); border-radius:16px; background:rgba(255,255,255,.02)"><div style="font-size:clamp(36px,4.5vw,52px); font-weight:800; color:#fff"><span data-count="114">114</span></div><div style="font-family:'Geist Mono',monospace; font-size:11.5px; letter-spacing:.05em; text-transform:uppercase; color:#8a8aa0; margin-top:5px">public repos</div></div>
+    <div data-reveal data-d="1" style="padding:24px 22px; border:1px solid rgba(255,255,255,.07); border-radius:16px; background:rgba(255,255,255,.02)"><div style="font-size:clamp(36px,4.5vw,52px); font-weight:800; color:#fff"><span data-count="80" data-suffix="+">80+</span></div><div style="font-family:'Geist Mono',monospace; font-size:11.5px; letter-spacing:.05em; text-transform:uppercase; color:#8a8aa0; margin-top:5px">services hosted</div></div>
+    <div data-reveal data-d="2" style="padding:24px 22px; border:1px solid rgba(255,255,255,.07); border-radius:16px; background:rgba(255,255,255,.02)"><div style="font-size:clamp(36px,4.5vw,52px); font-weight:800; color:#fff"><span data-count="10" data-suffix="+">10+</span></div><div style="font-family:'Geist Mono',monospace; font-size:11.5px; letter-spacing:.05em; text-transform:uppercase; color:#8a8aa0; margin-top:5px">languages</div></div>
+    <div data-reveal data-d="3" style="padding:24px 22px; border:1px solid rgba(255,255,255,.07); border-radius:16px; background:rgba(255,255,255,.02)"><div style="font-size:clamp(36px,4.5vw,52px); font-weight:800; color:var(--ac,#8b5cf6)">2014</div><div style="font-family:'Geist Mono',monospace; font-size:11.5px; letter-spacing:.05em; text-transform:uppercase; color:#8a8aa0; margin-top:5px">building since</div></div>
+  </div>
+</header>
+</sc-if>
+
+<sc-if value="{{ hv3 }}" hint-placeholder-val="{{ false }}">
+<header style="position:relative; overflow:hidden; padding:clamp(60px,9vw,120px) 32px 90px">
+  <div style="position:absolute; left:-8%; bottom:-10%; width:640px; height:640px; max-width:90vw; background:radial-gradient(circle, rgba(139,92,246,.24), transparent 64%); pointer-events:none; filter:blur(8px)"></div>
+  <div style="position:relative; max-width:1180px; margin:0 auto">
+    <div style="font-family:'Geist Mono',monospace; font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--ac,#8b5cf6); margin-bottom:18px">@sindrema · Bergen, Norway</div>
+    <h1 style="font-size:clamp(58px,13vw,180px); line-height:.86; font-weight:800; letter-spacing:-.05em; margin:0 0 8px; color:#fff">Full-stack<br><span style="color:transparent; -webkit-text-stroke:1.5px rgba(255,255,255,.55)">developer</span> <span style="color:var(--ac,#8b5cf6)">&amp; self-hoster.</span></h1>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:40px; align-items:end; margin-top:48px">
+      <p style="font-size:clamp(17px,2vw,21px); color:#b3b3c6; margin:0; line-height:1.6; max-width:560px; text-wrap:pretty">Back-end &amp; full-stack dev by day. By night I ship my own products and run them on a self-hosted Kubernetes cluster I operate end to end. <span style="color:#ededf5">I make useful stuff sometimes :&nbsp;)</span></p>
+      <div style="display:flex; flex-wrap:wrap; gap:13px; justify-content:flex-start">
+        <a href="#work" style="display:inline-flex; align-items:center; gap:9px; background:var(--ac,#8b5cf6); color:#fff; font-weight:600; font-size:15px; padding:13px 24px; border-radius:11px; box-shadow:0 8px 28px rgba(139,92,246,.4); transition:transform .2s" style-hover="transform:translateY(-3px)">View work →</a>
+        <a href="https://github.com/sindrema" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:9px; color:#e9e9f2; font-weight:500; font-size:15px; padding:13px 24px; border-radius:11px; border:1px solid rgba(255,255,255,.14); transition:all .2s" style-hover="border-color:rgba(255,255,255,.35)">GitHub</a>
+      </div>
+    </div>
+  </div>
+  <div style="position:relative; max-width:1180px; margin:56px auto 0; display:flex; flex-wrap:wrap; gap:0; border:1px solid rgba(255,255,255,.08); border-radius:16px; overflow:hidden">
+    <div data-reveal style="flex:1 1 180px; padding:28px 26px; border-right:1px solid rgba(255,255,255,.07)"><div style="font-size:clamp(38px,4.5vw,54px); font-weight:800; color:#fff"><span data-count="114">114</span></div><div style="font-family:'Geist Mono',monospace; font-size:11.5px; letter-spacing:.05em; text-transform:uppercase; color:#8a8aa0; margin-top:5px">public repos</div></div>
+    <div data-reveal data-d="1" style="flex:1 1 180px; padding:28px 26px; border-right:1px solid rgba(255,255,255,.07)"><div style="font-size:clamp(38px,4.5vw,54px); font-weight:800; color:#fff"><span data-count="80" data-suffix="+">80+</span></div><div style="font-family:'Geist Mono',monospace; font-size:11.5px; letter-spacing:.05em; text-transform:uppercase; color:#8a8aa0; margin-top:5px">services hosted</div></div>
+    <div data-reveal data-d="2" style="flex:1 1 180px; padding:28px 26px; border-right:1px solid rgba(255,255,255,.07)"><div style="font-size:clamp(38px,4.5vw,54px); font-weight:800; color:#fff"><span data-count="10" data-suffix="+">10+</span></div><div style="font-family:'Geist Mono',monospace; font-size:11.5px; letter-spacing:.05em; text-transform:uppercase; color:#8a8aa0; margin-top:5px">languages</div></div>
+    <div data-reveal data-d="3" style="flex:1 1 180px; padding:28px 26px"><div style="font-size:clamp(38px,4.5vw,54px); font-weight:800; color:var(--ac,#8b5cf6)">2014</div><div style="font-family:'Geist Mono',monospace; font-size:11.5px; letter-spacing:.05em; text-transform:uppercase; color:#8a8aa0; margin-top:5px">building since</div></div>
+  </div>
+</header>
+</sc-if>
+
+<section style="border-top:1px solid rgba(255,255,255,.06); border-bottom:1px solid rgba(255,255,255,.06); background:rgba(255,255,255,.012); padding:30px 32px">
+  <div data-reveal style="max-width:1180px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; gap:12px">
+    <span style="font-family:'Geist Mono',monospace; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:#7a7a90; margin-right:8px">Stack</span>
+    <span style="font-size:14px; color:#c7c7d6; padding:7px 14px; border:1px solid rgba(255,255,255,.1); border-radius:999px">C# / .NET</span>
+    <span style="font-size:14px; color:#c7c7d6; padding:7px 14px; border:1px solid rgba(255,255,255,.1); border-radius:999px">TypeScript</span>
+    <span style="font-size:14px; color:#c7c7d6; padding:7px 14px; border:1px solid rgba(255,255,255,.1); border-radius:999px">Vue</span>
+    <span style="font-size:14px; color:#c7c7d6; padding:7px 14px; border:1px solid rgba(255,255,255,.1); border-radius:999px">Go</span>
+    <span style="font-size:14px; color:#c7c7d6; padding:7px 14px; border:1px solid rgba(255,255,255,.1); border-radius:999px">Rust</span>
+    <span style="font-size:14px; color:#c7c7d6; padding:7px 14px; border:1px solid rgba(255,255,255,.1); border-radius:999px">Node.js</span>
+    <span style="font-size:14px; color:#c7c7d6; padding:7px 14px; border:1px solid rgba(255,255,255,.1); border-radius:999px">PostgreSQL / SQL</span>
+    <span style="font-size:14px; color:#c7c7d6; padding:7px 14px; border:1px solid rgba(255,255,255,.1); border-radius:999px">Docker</span>
+    <span style="font-size:14px; color:#c7c7d6; padding:7px 14px; border:1px solid rgba(255,255,255,.1); border-radius:999px">Kubernetes</span>
+    <span style="font-size:14px; color:#c7c7d6; padding:7px 14px; border:1px solid rgba(255,255,255,.1); border-radius:999px">GitOps (Flux)</span>
+    <span style="font-size:14px; color:#c7c7d6; padding:7px 14px; border:1px solid rgba(255,255,255,.1); border-radius:999px">Linux</span>
+  </div>
+</section>
+
+<section id="work" style="max-width:1180px; margin:0 auto; padding:clamp(80px,10vw,130px) 32px 60px">
+  <div data-reveal style="display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin-bottom:44px; flex-wrap:wrap">
+    <div>
+      <div style="font-family:'Geist Mono',monospace; font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--ac,#8b5cf6); margin-bottom:14px">01 — Selected work</div>
+      <h2 style="font-size:clamp(32px,4.5vw,52px); font-weight:700; letter-spacing:-.03em; margin:0; color:#fff">Products I ship &amp; run</h2>
+    </div>
+    <p style="font-size:15px; color:#9090a4; margin:0; max-width:320px; line-height:1.6">Each one is live in production on my own cluster — not a demo.</p>
+  </div>
+
+  <a href="https://bestkeystone.com" target="_blank" rel="noopener" data-reveal style="display:block; position:relative; overflow:hidden; border:1px solid rgba(139,92,246,.3); border-radius:22px; background:linear-gradient(135deg, rgba(139,92,246,.12), rgba(13,13,21,.4)); padding:clamp(28px,4vw,52px); margin-bottom:22px; transition:transform .25s, box-shadow .25s, border-color .25s" style-hover="transform:translateY(-5px); box-shadow:0 24px 60px rgba(139,92,246,.25); border-color:rgba(139,92,246,.55)">
+    <div style="position:absolute; right:-60px; top:-60px; width:320px; height:320px; background:radial-gradient(circle, rgba(139,92,246,.28), transparent 70%); pointer-events:none"></div>
+    <div style="position:relative; display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:36px; align-items:center">
+      <div>
+        <div style="display:inline-flex; align-items:center; gap:8px; font-family:'Geist Mono',monospace; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:#cabffb; background:rgba(139,92,246,.18); padding:6px 13px; border-radius:999px; margin-bottom:20px">★ Flagship</div>
+        <h3 style="font-size:clamp(30px,4vw,46px); font-weight:700; letter-spacing:-.02em; margin:0 0 14px; color:#fff">BestKeystone</h3>
+        <p style="font-size:clamp(15px,1.8vw,18px); color:#bcbccd; line-height:1.65; margin:0 0 24px; max-width:520px; text-wrap:pretty">World of Warcraft Mythic+ analytics platform — leaderboards, comp &amp; affix success rates, and weekly player stats, fed by a fleet of data-generators and a Discord bot.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:9px; margin-bottom:24px">
+          <span style="font-family:'Geist Mono',monospace; font-size:12px; color:#c7c7d6; padding:6px 12px; border:1px solid rgba(255,255,255,.13); border-radius:8px">Vue</span>
+          <span style="font-family:'Geist Mono',monospace; font-size:12px; color:#c7c7d6; padding:6px 12px; border:1px solid rgba(255,255,255,.13); border-radius:8px">C# / .NET</span>
+          <span style="font-family:'Geist Mono',monospace; font-size:12px; color:#c7c7d6; padding:6px 12px; border:1px solid rgba(255,255,255,.13); border-radius:8px">Kubernetes</span>
+        </div>
+        <span style="display:inline-flex; align-items:center; gap:8px; font-weight:600; font-size:15px; color:var(--ac,#8b5cf6)">bestkeystone.com →</span>
+      </div>
+      <div style="aspect-ratio:16/10; border-radius:14px; border:1px solid rgba(255,255,255,.1); background:linear-gradient(135deg,#15151f,#0c0c14); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; color:#55556a">
+        <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 3v18h18"></path><path d="M7 15l3-4 3 2 4-6"></path></svg>
+        <span style="font-family:'Geist Mono',monospace; font-size:12px; letter-spacing:.05em">screenshot placeholder</span>
+      </div>
+    </div>
+  </a>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:22px">
+    <a href="https://car.sindrema.com" target="_blank" rel="noopener" data-reveal class="wcard" style="display:flex; flex-direction:column; border:1px solid rgba(255,255,255,.08); border-radius:18px; background:#0e0e16; padding:28px; transition:transform .22s, border-color .22s, background .22s" style-hover="transform:translateY(-5px); border-color:rgba(139,92,246,.4); background:#11111b">
+      <h3 style="font-size:22px; font-weight:600; margin:0 0 10px; color:#fff">TeslaMap</h3>
+      <p style="font-size:14.5px; color:#9c9cb2; line-height:1.6; margin:0 0 auto; padding-bottom:20px; text-wrap:pretty">Live map of my Tesla, streaming telemetry through a TeslaMate bridge.</p>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding-top:18px; border-top:1px solid rgba(255,255,255,.07)"><span style="font-family:'Geist Mono',monospace; font-size:12px; color:#7e7e94">Vue · C#/.NET</span><span style="color:var(--ac,#8b5cf6); font-size:14px">→</span></div>
+    </a>
+    <a href="https://hourtracker.sindrema.com" target="_blank" rel="noopener" data-reveal data-d="1" class="wcard" style="display:flex; flex-direction:column; border:1px solid rgba(255,255,255,.08); border-radius:18px; background:#0e0e16; padding:28px; transition:transform .22s, border-color .22s, background .22s" style-hover="transform:translateY(-5px); border-color:rgba(139,92,246,.4); background:#11111b">
+      <h3 style="font-size:22px; font-weight:600; margin:0 0 10px; color:#fff">HourTracker</h3>
+      <p style="font-size:14.5px; color:#9c9cb2; line-height:1.6; margin:0 0 auto; padding-bottom:20px; text-wrap:pretty">Time-tracking app with reporting and exportable summaries.</p>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding-top:18px; border-top:1px solid rgba(255,255,255,.07)"><span style="font-family:'Geist Mono',monospace; font-size:12px; color:#7e7e94">Vue · C#/.NET</span><span style="color:var(--ac,#8b5cf6); font-size:14px">→</span></div>
+    </a>
+    <a href="https://matcros.sindrema.com" target="_blank" rel="noopener" data-reveal data-d="2" class="wcard" style="display:flex; flex-direction:column; border:1px solid rgba(255,255,255,.08); border-radius:18px; background:#0e0e16; padding:28px; transition:transform .22s, border-color .22s, background .22s" style-hover="transform:translateY(-5px); border-color:rgba(139,92,246,.4); background:#11111b">
+      <h3 style="font-size:22px; font-weight:600; margin:0 0 10px; color:#fff">Matcros</h3>
+      <p style="font-size:14.5px; color:#9c9cb2; line-height:1.6; margin:0 0 auto; padding-bottom:20px; text-wrap:pretty">Web app backed by a fast Rust API.</p>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding-top:18px; border-top:1px solid rgba(255,255,255,.07)"><span style="font-family:'Geist Mono',monospace; font-size:12px; color:#7e7e94">Vue · Rust</span><span style="color:var(--ac,#8b5cf6); font-size:14px">→</span></div>
+    </a>
+    <a href="https://prettyplease.sindrema.com" target="_blank" rel="noopener" data-reveal class="wcard" style="display:flex; flex-direction:column; border:1px solid rgba(255,255,255,.08); border-radius:18px; background:#0e0e16; padding:28px; transition:transform .22s, border-color .22s, background .22s" style-hover="transform:translateY(-5px); border-color:rgba(139,92,246,.4); background:#11111b">
+      <h3 style="font-size:22px; font-weight:600; margin:0 0 10px; color:#fff">PrettyPlease</h3>
+      <p style="font-size:14.5px; color:#9c9cb2; line-height:1.6; margin:0 0 auto; padding-bottom:20px; text-wrap:pretty">A full-stack web product, front to back.</p>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding-top:18px; border-top:1px solid rgba(255,255,255,.07)"><span style="font-family:'Geist Mono',monospace; font-size:12px; color:#7e7e94">Vue · C#/.NET</span><span style="color:var(--ac,#8b5cf6); font-size:14px">→</span></div>
+    </a>
+    <a href="https://running.sindrema.com" target="_blank" rel="noopener" data-reveal data-d="1" class="wcard" style="display:flex; flex-direction:column; border:1px solid rgba(255,255,255,.08); border-radius:18px; background:#0e0e16; padding:28px; transition:transform .22s, border-color .22s, background .22s" style-hover="transform:translateY(-5px); border-color:rgba(139,92,246,.4); background:#11111b">
+      <h3 style="font-size:22px; font-weight:600; margin:0 0 10px; color:#fff">Running Data</h3>
+      <p style="font-size:14.5px; color:#9c9cb2; line-height:1.6; margin:0 0 auto; padding-bottom:20px; text-wrap:pretty">Running analytics with a route &amp; elevation map service.</p>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding-top:18px; border-top:1px solid rgba(255,255,255,.07)"><span style="font-family:'Geist Mono',monospace; font-size:12px; color:#7e7e94">Vue · C#/.NET</span><span style="color:var(--ac,#8b5cf6); font-size:14px">→</span></div>
+    </a>
+    <a href="https://gyril.sindrema.com" target="_blank" rel="noopener" data-reveal data-d="2" class="wcard" style="display:flex; flex-direction:column; border:1px solid rgba(255,255,255,.08); border-radius:18px; background:#0e0e16; padding:28px; transition:transform .22s, border-color .22s, background .22s" style-hover="transform:translateY(-5px); border-color:rgba(139,92,246,.4); background:#11111b">
+      <h3 style="font-size:22px; font-weight:600; margin:0 0 10px; color:#fff">Company Search</h3>
+      <p style="font-size:14.5px; color:#9c9cb2; line-height:1.6; margin:0 0 auto; padding-bottom:20px; text-wrap:pretty">Norwegian company lookup via the Brønnøysund registry. Built at WA.works.</p>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding-top:18px; border-top:1px solid rgba(255,255,255,.07)"><span style="font-family:'Geist Mono',monospace; font-size:12px; color:#7e7e94">Vue · C#/.NET</span><span style="color:var(--ac,#8b5cf6); font-size:14px">→</span></div>
+    </a>
+    <a href="https://keogh.party" target="_blank" rel="noopener" data-reveal data-d="3" class="wcard" style="display:flex; flex-direction:column; border:1px solid rgba(255,255,255,.08); border-radius:18px; background:#0e0e16; padding:28px; transition:transform .22s, border-color .22s, background .22s" style-hover="transform:translateY(-5px); border-color:rgba(139,92,246,.4); background:#11111b">
+      <h3 style="font-size:22px; font-weight:600; margin:0 0 10px; color:#fff">Stine &amp; Will</h3>
+      <p style="font-size:14.5px; color:#9c9cb2; line-height:1.6; margin:0 0 auto; padding-bottom:20px; text-wrap:pretty">A wedding site with its own RSVP API.</p>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding-top:18px; border-top:1px solid rgba(255,255,255,.07)"><span style="font-family:'Geist Mono',monospace; font-size:12px; color:#7e7e94">Astro · C#/.NET</span><span style="color:var(--ac,#8b5cf6); font-size:14px">→</span></div>
+    </a>
+  </div>
+</section>
+
+<section id="platform" style="position:relative; padding:clamp(80px,10vw,130px) 32px">
+  <div style="position:absolute; inset:0; background:radial-gradient(ellipse 70% 60% at 50% 0%, rgba(139,92,246,.1), transparent 60%); pointer-events:none"></div>
+  <div style="position:relative; max-width:1180px; margin:0 auto">
+    <div data-reveal style="text-align:center; max-width:760px; margin:0 auto 56px">
+      <div style="font-family:'Geist Mono',monospace; font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--ac,#8b5cf6); margin-bottom:16px">02 — Platform &amp; infrastructure</div>
+      <h2 style="font-size:clamp(30px,4.3vw,50px); font-weight:700; letter-spacing:-.03em; margin:0 0 22px; color:#fff; line-height:1.1; text-wrap:balance">Everything above runs on a production Kubernetes cluster I operate myself</h2>
+      <p style="font-size:clamp(16px,1.9vw,19px); color:#a0a0b4; line-height:1.65; margin:0">80+ services across 25+ namespaces, deployed end to end with GitOps.</p>
+    </div>
+    <div data-reveal style="display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:18px; margin-bottom:40px">
+      <div style="text-align:center; padding:30px 18px; border:1px solid rgba(139,92,246,.22); border-radius:16px; background:rgba(139,92,246,.06)"><div style="font-size:clamp(38px,5vw,56px); font-weight:800; color:#fff">80+</div><div style="font-family:'Geist Mono',monospace; font-size:12px; letter-spacing:.05em; text-transform:uppercase; color:#9a92c4; margin-top:6px">services</div></div>
+      <div style="text-align:center; padding:30px 18px; border:1px solid rgba(139,92,246,.22); border-radius:16px; background:rgba(139,92,246,.06)"><div style="font-size:clamp(38px,5vw,56px); font-weight:800; color:#fff">25+</div><div style="font-family:'Geist Mono',monospace; font-size:12px; letter-spacing:.05em; text-transform:uppercase; color:#9a92c4; margin-top:6px">namespaces</div></div>
+      <div style="text-align:center; padding:30px 18px; border:1px solid rgba(139,92,246,.22); border-radius:16px; background:rgba(139,92,246,.06)"><div style="font-size:clamp(38px,5vw,56px); font-weight:800; color:#fff">100%</div><div style="font-family:'Geist Mono',monospace; font-size:12px; letter-spacing:.05em; text-transform:uppercase; color:#9a92c4; margin-top:6px">GitOps deployed</div></div>
+    </div>
+    <div data-reveal style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px">
+      <div style="display:flex; align-items:flex-start; gap:13px; padding:20px; border:1px solid rgba(255,255,255,.08); border-radius:14px; background:#0d0d15"><span style="width:8px; height:8px; border-radius:50%; background:#34d399; margin-top:6px; flex:none; box-shadow:0 0 8px #34d399"></span><div><div style="font-weight:600; color:#fff; font-size:15.5px">Flux GitOps</div><div style="font-size:13px; color:#8a8aa0; margin-top:3px">Declarative deploys</div></div></div>
+      <div style="display:flex; align-items:flex-start; gap:13px; padding:20px; border:1px solid rgba(255,255,255,.08); border-radius:14px; background:#0d0d15"><span style="width:8px; height:8px; border-radius:50%; background:#34d399; margin-top:6px; flex:none; box-shadow:0 0 8px #34d399"></span><div><div style="font-weight:600; color:#fff; font-size:15.5px">Harbor + NuGet/npm</div><div style="font-size:13px; color:#8a8aa0; margin-top:3px">Private registries</div></div></div>
+      <div style="display:flex; align-items:flex-start; gap:13px; padding:20px; border:1px solid rgba(255,255,255,.08); border-radius:14px; background:#0d0d15"><span style="width:8px; height:8px; border-radius:50%; background:#34d399; margin-top:6px; flex:none; box-shadow:0 0 8px #34d399"></span><div><div style="font-weight:600; color:#fff; font-size:15.5px">Keycloak &amp; Dex</div><div style="font-size:13px; color:#8a8aa0; margin-top:3px">Single sign-on</div></div></div>
+      <div style="display:flex; align-items:flex-start; gap:13px; padding:20px; border:1px solid rgba(255,255,255,.08); border-radius:14px; background:#0d0d15"><span style="width:8px; height:8px; border-radius:50%; background:#34d399; margin-top:6px; flex:none; box-shadow:0 0 8px #34d399"></span><div><div style="font-weight:600; color:#fff; font-size:15.5px">Grafana + Prometheus</div><div style="font-size:13px; color:#8a8aa0; margin-top:3px">Monitoring</div></div></div>
+      <div style="display:flex; align-items:flex-start; gap:13px; padding:20px; border:1px solid rgba(255,255,255,.08); border-radius:14px; background:#0d0d15"><span style="width:8px; height:8px; border-radius:50%; background:#34d399; margin-top:6px; flex:none; box-shadow:0 0 8px #34d399"></span><div><div style="font-weight:600; color:#fff; font-size:15.5px">Netbird mesh VPN</div><div style="font-size:13px; color:#8a8aa0; margin-top:3px">Mesh &amp; secrets</div></div></div>
+      <div style="display:flex; align-items:flex-start; gap:13px; padding:20px; border:1px solid rgba(255,255,255,.08); border-radius:14px; background:#0d0d15"><span style="width:8px; height:8px; border-radius:50%; background:#34d399; margin-top:6px; flex:none; box-shadow:0 0 8px #34d399"></span><div><div style="font-weight:600; color:#fff; font-size:15.5px">Self-hosted media</div><div style="font-size:13px; color:#8a8aa0; margin-top:3px">Full media stack</div></div></div>
+      <div style="display:flex; align-items:flex-start; gap:13px; padding:20px; border:1px solid rgba(255,255,255,.08); border-radius:14px; background:#0d0d15"><span style="width:8px; height:8px; border-radius:50%; background:#34d399; margin-top:6px; flex:none; box-shadow:0 0 8px #34d399"></span><div><div style="font-weight:600; color:#fff; font-size:15.5px">MinIO</div><div style="font-size:13px; color:#8a8aa0; margin-top:3px">S3 object storage</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="oss" style="max-width:1180px; margin:0 auto; padding:clamp(70px,9vw,120px) 32px 60px">
+  <div data-reveal style="margin-bottom:44px">
+    <div style="font-family:'Geist Mono',monospace; font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--ac,#8b5cf6); margin-bottom:14px">03 — Open source</div>
+    <h2 style="font-size:clamp(32px,4.5vw,52px); font-weight:700; letter-spacing:-.03em; margin:0; color:#fff">Things I gave away</h2>
+  </div>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px">
+    <a href="https://github.com/sindrema" target="_blank" rel="noopener" data-reveal class="oss" style="display:flex; flex-direction:column; border:1px solid rgba(255,255,255,.08); border-radius:16px; background:#0e0e16; padding:24px; transition:transform .2s, border-color .2s" style-hover="transform:translateY(-4px); border-color:rgba(139,92,246,.4)">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px"><span style="font-family:'Geist Mono',monospace; font-size:11px; color:#a78bfa; padding:4px 9px; border:1px solid rgba(167,139,250,.3); border-radius:6px">C#</span><span style="display:inline-flex; align-items:center; gap:5px; font-family:'Geist Mono',monospace; font-size:13px; color:#facc15">★ 13</span></div>
+      <h3 style="font-size:18px; font-weight:600; margin:0 0 8px; color:#fff">ChannelLinkerBot</h3>
+      <p style="font-size:14px; color:#9c9cb2; line-height:1.55; margin:0; text-wrap:pretty">Discord bot that links &amp; mirrors channels across servers. My most popular project.</p>
+    </a>
+    <a href="https://github.com/sindrema" target="_blank" rel="noopener" data-reveal data-d="1" class="oss" style="display:flex; flex-direction:column; border:1px solid rgba(255,255,255,.08); border-radius:16px; background:#0e0e16; padding:24px; transition:transform .2s, border-color .2s" style-hover="transform:translateY(-4px); border-color:rgba(139,92,246,.4)">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px"><span style="font-family:'Geist Mono',monospace; font-size:11px; color:#a78bfa; padding:4px 9px; border:1px solid rgba(167,139,250,.3); border-radius:6px">C#</span><span style="display:inline-flex; align-items:center; gap:5px; font-family:'Geist Mono',monospace; font-size:13px; color:#facc15">★ 4</span></div>
+      <h3 style="font-size:18px; font-weight:600; margin:0 0 8px; color:#fff">RoleBot</h3>
+      <p style="font-size:14px; color:#9c9cb2; line-height:1.55; margin:0; text-wrap:pretty">Assigns Discord roles based on the game you're playing.</p>
+    </a>
+    <a href="https://github.com/sindrema" target="_blank" rel="noopener" data-reveal data-d="2" class="oss" style="display:flex; flex-direction:column; border:1px solid rgba(255,255,255,.08); border-radius:16px; background:#0e0e16; padding:24px; transition:transform .2s, border-color .2s" style-hover="transform:translateY(-4px); border-color:rgba(139,92,246,.4)">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px"><span style="font-family:'Geist Mono',monospace; font-size:11px; color:#a78bfa; padding:4px 9px; border:1px solid rgba(167,139,250,.3); border-radius:6px">C#</span><span style="display:inline-flex; align-items:center; gap:5px; font-family:'Geist Mono',monospace; font-size:13px; color:#facc15">★ 1</span></div>
+      <h3 style="font-size:18px; font-weight:600; margin:0 0 8px; color:#fff">WowChatGrabber</h3>
+      <p style="font-size:14px; color:#9c9cb2; line-height:1.55; margin:0; text-wrap:pretty">OCRs a region of in-game chat → text-to-speech.</p>
+    </a>
+    <a href="https://github.com/sindrema" target="_blank" rel="noopener" data-reveal class="oss" style="display:flex; flex-direction:column; border:1px solid rgba(255,255,255,.08); border-radius:16px; background:#0e0e16; padding:24px; transition:transform .2s, border-color .2s" style-hover="transform:translateY(-4px); border-color:rgba(139,92,246,.4)">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px"><span style="font-family:'Geist Mono',monospace; font-size:11px; color:#67e8f9; padding:4px 9px; border:1px solid rgba(103,232,249,.3); border-radius:6px">Go</span><span style="display:inline-flex; align-items:center; gap:5px; font-family:'Geist Mono',monospace; font-size:13px; color:#facc15">★ 1</span></div>
+      <h3 style="font-size:18px; font-weight:600; margin:0 0 8px; color:#fff">LiveTranslator</h3>
+      <p style="font-size:14px; color:#9c9cb2; line-height:1.55; margin:0; text-wrap:pretty">Real-time translation.</p>
+    </a>
+    <a href="https://github.com/sindrema" target="_blank" rel="noopener" data-reveal data-d="1" class="oss" style="display:flex; flex-direction:column; border:1px solid rgba(255,255,255,.08); border-radius:16px; background:#0e0e16; padding:24px; transition:transform .2s, border-color .2s" style-hover="transform:translateY(-4px); border-color:rgba(139,92,246,.4)">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px"><span style="font-family:'Geist Mono',monospace; font-size:11px; color:#67e8f9; padding:4px 9px; border:1px solid rgba(103,232,249,.3); border-radius:6px">Go</span><span style="display:inline-flex; align-items:center; gap:5px; font-family:'Geist Mono',monospace; font-size:13px; color:#6b6b80">★ 0</span></div>
+      <h3 style="font-size:18px; font-weight:600; margin:0 0 8px; color:#fff">PlexFileRenamer</h3>
+      <p style="font-size:14px; color:#9c9cb2; line-height:1.55; margin:0; text-wrap:pretty">Plex-friendly media renaming.</p>
+    </a>
+    <a href="https://github.com/sindrema" target="_blank" rel="noopener" data-reveal data-d="2" class="oss" style="display:flex; flex-direction:column; border:1px solid rgba(255,255,255,.08); border-radius:16px; background:#0e0e16; padding:24px; transition:transform .2s, border-color .2s" style-hover="transform:translateY(-4px); border-color:rgba(139,92,246,.4)">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px"><span style="font-family:'Geist Mono',monospace; font-size:11px; color:#f0abfc; padding:4px 9px; border:1px solid rgba(240,171,252,.3); border-radius:6px">Lua</span><span style="display:inline-flex; align-items:center; gap:5px; font-family:'Geist Mono',monospace; font-size:13px; color:#6b6b80">★ 0</span></div>
+      <h3 style="font-size:18px; font-weight:600; margin:0 0 8px; color:#fff">WA_Addons</h3>
+      <p style="font-size:14px; color:#9c9cb2; line-height:1.55; margin:0; text-wrap:pretty">WoW addons converted from WeakAuras.</p>
+    </a>
+  </div>
+</section>
+
+<section id="experience" style="max-width:1180px; margin:0 auto; padding:clamp(70px,9vw,120px) 32px 60px">
+  <div data-reveal style="margin-bottom:48px">
+    <div style="font-family:'Geist Mono',monospace; font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--ac,#8b5cf6); margin-bottom:14px">04 — Experience</div>
+    <h2 style="font-size:clamp(32px,4.5vw,52px); font-weight:700; letter-spacing:-.03em; margin:0; color:#fff">Where I've shipped</h2>
+  </div>
+  <div style="max-width:840px">
+    <div data-reveal style="position:relative; padding:0 0 40px 40px; border-left:2px solid rgba(255,255,255,.1)">
+      <span style="position:absolute; left:-8px; top:4px; width:14px; height:14px; border-radius:50%; background:var(--ac,#8b5cf6); box-shadow:0 0 0 5px rgba(139,92,246,.18)"></span>
+      <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:8px"><span style="font-family:'Geist Mono',monospace; font-size:13px; color:#8a8aa0">Mar 2026 — Present</span><span style="font-family:'Geist Mono',monospace; font-size:11px; color:#34d399; padding:3px 9px; border:1px solid rgba(52,211,153,.3); border-radius:999px; background:rgba(52,211,153,.08)">Current</span></div>
+      <h3 style="font-size:21px; font-weight:600; margin:0 0 5px; color:#fff">Full-stack Developer</h3>
+      <p style="font-size:15px; color:#a0a0b4; margin:0">Praktisk Utdanning &nbsp;·&nbsp; Bergen · On-site</p>
+    </div>
+    <div data-reveal style="position:relative; padding:0 0 40px 40px; border-left:2px solid rgba(255,255,255,.1)">
+      <span style="position:absolute; left:-8px; top:4px; width:14px; height:14px; border-radius:50%; background:#3a3a52; box-shadow:0 0 0 5px rgba(58,58,82,.18)"></span>
+      <div style="margin-bottom:8px"><span style="font-family:'Geist Mono',monospace; font-size:13px; color:#8a8aa0">Dec 2023 — Mar 2026</span></div>
+      <h3 style="font-size:21px; font-weight:600; margin:0 0 5px; color:#fff">Back-end Developer</h3>
+      <p style="font-size:15px; color:#a0a0b4; margin:0">Fjord Line AS &nbsp;·&nbsp; Bergen · .NET</p>
+    </div>
+    <div data-reveal style="position:relative; padding:0 0 40px 40px; border-left:2px solid rgba(255,255,255,.1)">
+      <span style="position:absolute; left:-8px; top:4px; width:14px; height:14px; border-radius:50%; background:#3a3a52; box-shadow:0 0 0 5px rgba(58,58,82,.18)"></span>
+      <div style="margin-bottom:8px"><span style="font-family:'Geist Mono',monospace; font-size:13px; color:#8a8aa0">Dec 2020 — Jan 2024</span></div>
+      <h3 style="font-size:21px; font-weight:600; margin:0 0 5px; color:#fff">Full-stack Developer</h3>
+      <p style="font-size:15px; color:#a0a0b4; margin:0">WA.works &nbsp;·&nbsp; Bergen · Vue, Docker, SQL</p>
+    </div>
+    <div data-reveal style="position:relative; padding:0 0 40px 40px; border-left:2px solid rgba(255,255,255,.1)">
+      <span style="position:absolute; left:-8px; top:4px; width:14px; height:14px; border-radius:50%; background:#3a3a52; box-shadow:0 0 0 5px rgba(58,58,82,.18)"></span>
+      <div style="margin-bottom:8px"><span style="font-family:'Geist Mono',monospace; font-size:13px; color:#8a8aa0">Feb 2016 — Mar 2022</span></div>
+      <h3 style="font-size:21px; font-weight:600; margin:0 0 5px; color:#fff">IT Help Desk Technician</h3>
+      <p style="font-size:15px; color:#a0a0b4; margin:0">Serversky AS &nbsp;·&nbsp; Norway</p>
+    </div>
+    <div data-reveal style="position:relative; padding:0 0 4px 40px; border-left:2px solid transparent">
+      <span style="position:absolute; left:-8px; top:4px; width:14px; height:14px; border-radius:50%; background:#3a3a52; box-shadow:0 0 0 5px rgba(58,58,82,.18)"></span>
+      <div style="margin-bottom:8px"><span style="font-family:'Geist Mono',monospace; font-size:13px; color:#8a8aa0">Aug 2014 — Jan 2016</span></div>
+      <h3 style="font-size:21px; font-weight:600; margin:0 0 5px; color:#fff">Apprentice (Lærling)</h3>
+      <p style="font-size:15px; color:#a0a0b4; margin:0">Askøy Kommune &nbsp;·&nbsp; Norway</p>
+    </div>
+  </div>
+</section>
+
+<section style="max-width:1180px; margin:0 auto; padding:clamp(50px,7vw,90px) 32px 60px">
+  <div data-reveal style="margin-bottom:32px">
+    <div style="font-family:'Geist Mono',monospace; font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--ac,#8b5cf6); margin-bottom:14px">05 — The lab</div>
+    <h2 style="font-size:clamp(28px,3.8vw,44px); font-weight:700; letter-spacing:-.03em; margin:0 0 10px; color:#fff">Live experiments &amp; demos</h2>
+    <p style="font-size:15px; color:#9090a4; margin:0">Little things, all hosted on my own cluster.</p>
+  </div>
+  <div data-reveal style="display:flex; flex-wrap:wrap; gap:11px">
+    <a href="https://sindrema.com" target="_blank" rel="noopener" style="font-family:'Geist Mono',monospace; font-size:13.5px; color:#c3c3d4; padding:10px 17px; border:1px solid rgba(255,255,255,.1); border-radius:10px; transition:all .2s" style-hover="border-color:var(--ac,#8b5cf6); color:#fff; background:rgba(139,92,246,.1)">Brønnøysund lookup</a>
+    <a href="https://sindrema.com" target="_blank" rel="noopener" style="font-family:'Geist Mono',monospace; font-size:13.5px; color:#c3c3d4; padding:10px 17px; border:1px solid rgba(255,255,255,.1); border-radius:10px; transition:all .2s" style-hover="border-color:var(--ac,#8b5cf6); color:#fff; background:rgba(139,92,246,.1)">OMDB Viewer</a>
+    <a href="https://sindrema.com" target="_blank" rel="noopener" style="font-family:'Geist Mono',monospace; font-size:13.5px; color:#c3c3d4; padding:10px 17px; border:1px solid rgba(255,255,255,.1); border-radius:10px; transition:all .2s" style-hover="border-color:var(--ac,#8b5cf6); color:#fff; background:rgba(139,92,246,.1)">Terminal Viewer</a>
+    <a href="https://sindrema.com" target="_blank" rel="noopener" style="font-family:'Geist Mono',monospace; font-size:13.5px; color:#c3c3d4; padding:10px 17px; border:1px solid rgba(255,255,255,.1); border-radius:10px; transition:all .2s" style-hover="border-color:var(--ac,#8b5cf6); color:#fff; background:rgba(139,92,246,.1)">SimHammer</a>
+    <a href="https://sindrema.com" target="_blank" rel="noopener" style="font-family:'Geist Mono',monospace; font-size:13.5px; color:#c3c3d4; padding:10px 17px; border:1px solid rgba(255,255,255,.1); border-radius:10px; transition:all .2s" style-hover="border-color:var(--ac,#8b5cf6); color:#fff; background:rgba(139,92,246,.1)">Memeify Text</a>
+    <a href="https://sindrema.com" target="_blank" rel="noopener" style="font-family:'Geist Mono',monospace; font-size:13.5px; color:#c3c3d4; padding:10px 17px; border:1px solid rgba(255,255,255,.1); border-radius:10px; transition:all .2s" style-hover="border-color:var(--ac,#8b5cf6); color:#fff; background:rgba(139,92,246,.1)">Trackmania Utils</a>
+    <a href="https://sindrema.com" target="_blank" rel="noopener" style="font-family:'Geist Mono',monospace; font-size:13.5px; color:#c3c3d4; padding:10px 17px; border:1px solid rgba(255,255,255,.1); border-radius:10px; transition:all .2s" style-hover="border-color:var(--ac,#8b5cf6); color:#fff; background:rgba(139,92,246,.1)">YouTube Player</a>
+    <a href="https://sindrema.com" target="_blank" rel="noopener" style="font-family:'Geist Mono',monospace; font-size:13.5px; color:#c3c3d4; padding:10px 17px; border:1px solid rgba(255,255,255,.1); border-radius:10px; transition:all .2s" style-hover="border-color:var(--ac,#8b5cf6); color:#fff; background:rgba(139,92,246,.1)">WatchDiscord</a>
+    <a href="https://sindrema.com" target="_blank" rel="noopener" style="font-family:'Geist Mono',monospace; font-size:13.5px; color:#c3c3d4; padding:10px 17px; border:1px solid rgba(255,255,255,.1); border-radius:10px; transition:all .2s" style-hover="border-color:var(--ac,#8b5cf6); color:#fff; background:rgba(139,92,246,.1)">StrongAuras</a>
+    <a href="https://sindrema.com" target="_blank" rel="noopener" style="font-family:'Geist Mono',monospace; font-size:13.5px; color:#c3c3d4; padding:10px 17px; border:1px solid rgba(255,255,255,.1); border-radius:10px; transition:all .2s" style-hover="border-color:var(--ac,#8b5cf6); color:#fff; background:rgba(139,92,246,.1)">Angular demo</a>
+    <a href="https://sindrema.com" target="_blank" rel="noopener" style="font-family:'Geist Mono',monospace; font-size:13.5px; color:#c3c3d4; padding:10px 17px; border:1px solid rgba(255,255,255,.1); border-radius:10px; transition:all .2s" style-hover="border-color:var(--ac,#8b5cf6); color:#fff; background:rgba(139,92,246,.1)">Nigerian Super Prince</a>
+    <a href="https://sindrema.com" target="_blank" rel="noopener" style="font-family:'Geist Mono',monospace; font-size:13.5px; color:#c3c3d4; padding:10px 17px; border:1px solid rgba(255,255,255,.1); border-radius:10px; transition:all .2s" style-hover="border-color:var(--ac,#8b5cf6); color:#fff; background:rgba(139,92,246,.1)">404</a>
+  </div>
+</section>
+
+<section id="archive" style="max-width:1180px; margin:0 auto; padding:clamp(70px,9vw,120px) 32px">
+  <div data-reveal style="margin-bottom:36px">
+    <div style="font-family:'Geist Mono',monospace; font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--ac,#8b5cf6); margin-bottom:14px">06 — All projects</div>
+    <h2 style="font-size:clamp(32px,4.5vw,52px); font-weight:700; letter-spacing:-.03em; margin:0 0 12px; color:#fff">The archive</h2>
+    <p style="font-size:16px; color:#9090a4; margin:0; max-width:560px; line-height:1.6">~114 public repos, generated nightly from GitHub. C# dominates, then TypeScript, Vue, Go and Rust. A curated, searchable slice is below.</p>
+  </div>
+
+  <div data-reveal style="margin-bottom:36px; border:1px solid rgba(255,255,255,.08); border-radius:16px; background:#0c0c14; padding:24px">
+    <div style="font-family:'Geist Mono',monospace; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:#7e7e94; margin-bottom:14px">Language distribution · 114 repos</div>
+    <div style="display:flex; height:14px; border-radius:7px; overflow:hidden; margin-bottom:16px">
+      <div style="width:61.4%; background:#8b5cf6"></div>
+      <div style="width:10.5%; background:#3b82f6"></div>
+      <div style="width:8.8%; background:#10b981"></div>
+      <div style="width:5.3%; background:#06b6d4"></div>
+      <div style="width:2.6%; background:#f59e0b"></div>
+      <div style="width:3.5%; background:#eab308"></div>
+      <div style="width:1.8%; background:#ec4899"></div>
+      <div style="width:6.1%; background:#64748b"></div>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:16px; font-family:'Geist Mono',monospace; font-size:12.5px; color:#a0a0b4">
+      <span style="display:inline-flex; align-items:center; gap:7px"><span style="width:9px; height:9px; border-radius:2px; background:#8b5cf6"></span>C# 70</span>
+      <span style="display:inline-flex; align-items:center; gap:7px"><span style="width:9px; height:9px; border-radius:2px; background:#3b82f6"></span>TypeScript 12</span>
+      <span style="display:inline-flex; align-items:center; gap:7px"><span style="width:9px; height:9px; border-radius:2px; background:#10b981"></span>Vue 10</span>
+      <span style="display:inline-flex; align-items:center; gap:7px"><span style="width:9px; height:9px; border-radius:2px; background:#06b6d4"></span>Go 6</span>
+      <span style="display:inline-flex; align-items:center; gap:7px"><span style="width:9px; height:9px; border-radius:2px; background:#f59e0b"></span>Rust 3</span>
+      <span style="display:inline-flex; align-items:center; gap:7px"><span style="width:9px; height:9px; border-radius:2px; background:#eab308"></span>Python 4</span>
+      <span style="display:inline-flex; align-items:center; gap:7px"><span style="width:9px; height:9px; border-radius:2px; background:#ec4899"></span>Lua 2</span>
+      <span style="display:inline-flex; align-items:center; gap:7px"><span style="width:9px; height:9px; border-radius:2px; background:#64748b"></span>Other 7</span>
+    </div>
+  </div>
+
+  <div data-reveal style="display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; margin-bottom:22px">
+    <div style="position:relative; flex:1 1 260px; max-width:360px">
+      <svg style="position:absolute; left:14px; top:50%; transform:translateY(-50%); pointer-events:none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6b6b80" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4-4"></path></svg>
+      <input type="text" placeholder="Search repos…" value="{{ query }}" onInput="{{ onSearch }}" style="width:100%; background:#0c0c14; border:1px solid rgba(255,255,255,.1); border-radius:10px; color:#e9e9f2; font-size:14px; padding:11px 14px 11px 40px; outline:none" style-focus="border-color:var(--ac,#8b5cf6)">
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:8px">
+      <sc-for list="{{ langChips }}" as="chip" hint-placeholder-count="8">
+        <button onClick="{{ chip.onClick }}" style="{{ chip.style }}">{{ chip.label }}</button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="font-family:'Geist Mono',monospace; font-size:12.5px; color:#7e7e94; margin-bottom:16px"><span>{{ filteredCount }}</span> of <span>{{ totalCount }}</span> shown</div>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:14px">
+    <sc-for list="{{ filtered }}" as="r" hint-placeholder-count="9">
+      <a href="{{ r.url }}" target="_blank" rel="noopener" class="arc" style="display:flex; flex-direction:column; gap:8px; border:1px solid rgba(255,255,255,.07); border-radius:13px; background:#0c0c14; padding:18px; transition:transform .18s, border-color .18s" style-hover="transform:translateY(-3px); border-color:rgba(139,92,246,.4)">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px">
+          <span style="font-weight:600; font-size:15.5px; color:#fff">{{ r.name }}</span>
+          <span style="color:#5b5b70; font-size:13px">↗</span>
+        </div>
+        <p style="font-size:13px; color:#8e8ea4; line-height:1.5; margin:0; min-height:34px; text-wrap:pretty">{{ r.desc }}</p>
+        <div style="display:inline-flex; align-items:center; gap:7px; font-family:'Geist Mono',monospace; font-size:11.5px; color:#9090a4; margin-top:2px"><span style="width:9px; height:9px; border-radius:2px; background:{{ r.color }}"></span>{{ r.lang }}</div>
+      </a>
+    </sc-for>
+  </div>
+</section>
+
+<footer style="border-top:1px solid rgba(255,255,255,.07); margin-top:40px">
+  <div style="max-width:1180px; margin:0 auto; padding:60px 32px; display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:40px; align-items:center">
+    <div>
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px"><span style="width:34px; height:34px; border-radius:9px; background:linear-gradient(135deg,var(--ac,#8b5cf6),#6d28d9); display:grid; place-items:center; font-family:'Geist Mono',monospace; font-weight:700; color:#fff">S</span><span style="font-family:'Geist Mono',monospace; font-size:15px; color:#e9e9f2">@sindrema</span></div>
+      <p style="font-size:14.5px; color:#8a8aa0; margin:0; max-width:340px; line-height:1.6">Full-stack developer &amp; self-hoster in Bergen, Norway. I make useful stuff sometimes&nbsp;:&nbsp;)</p>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:flex-start">
+      <a href="https://github.com/sindrema" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:9px; font-size:14px; color:#c3c3d4; padding:11px 18px; border:1px solid rgba(255,255,255,.12); border-radius:11px; transition:all .2s" style-hover="border-color:var(--ac,#8b5cf6); background:rgba(139,92,246,.08); color:#fff">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>GitHub</a>
+      <a href="https://linkedin.com/in/sindrema" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:9px; font-size:14px; color:#c3c3d4; padding:11px 18px; border:1px solid rgba(255,255,255,.12); border-radius:11px; transition:all .2s" style-hover="border-color:var(--ac,#8b5cf6); background:rgba(139,92,246,.08); color:#fff">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M13.6 0H2.4A2.4 2.4 0 000 2.4v11.2A2.4 2.4 0 002.4 16h11.2a2.4 2.4 0 002.4-2.4V2.4A2.4 2.4 0 0013.6 0zM5 13H3V6h2v7zM4 5a1.2 1.2 0 110-2.4A1.2 1.2 0 014 5zm9 8h-2V9.4c0-.86-.3-1.4-1-1.4-.6 0-.9.4-1 .8V13H6V6h2v.9c.3-.5.9-1.1 2-1.1 1.5 0 3 .9 3 3.1V13z"></path></svg>LinkedIn</a>
+      <a href="https://sindrema.com" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:9px; font-size:14px; color:#c3c3d4; padding:11px 18px; border:1px solid rgba(255,255,255,.12); border-radius:11px; transition:all .2s" style-hover="border-color:var(--ac,#8b5cf6); background:rgba(139,92,246,.08); color:#fff">sindrema.com</a>
+    </div>
+  </div>
+  <div style="border-top:1px solid rgba(255,255,255,.05); padding:22px 32px; text-align:center; font-family:'Geist Mono',monospace; font-size:12px; color:#5b5b70">Built &amp; self-hosted by Sindre · Bergen, Norway</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;heroVariant&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;1&quot;,&quot;2&quot;,&quot;3&quot;],&quot;default&quot;:&quot;1&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#8b5cf6&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  state = { activeLang: 'All', query: '' };
+
+  componentDidMount() { this._reveal(); this._counters(); }
+  componentDidUpdate() { this._reveal(); }
+
+  _reveal() {
+    if (!this.el) return;
+    if (!this._io) {
+      this._io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) { e.target.setAttribute('data-in', ''); this._io.unobserve(e.target); }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    }
+    this.el.querySelectorAll('[data-reveal]:not([data-in])').forEach((n) => this._io.observe(n));
+  }
+
+  _counters() {
+    if (!this.el || this._counted) return;
+    this._counted = true;
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { this._count(e.target); obs.unobserve(e.target); }
+      });
+    }, { threshold: 0.5 });
+    this.el.querySelectorAll('[data-count]').forEach((n) => obs.observe(n));
+  }
+
+  _count(node) {
+    const target = parseFloat(node.getAttribute('data-count'));
+    const suffix = node.getAttribute('data-suffix') || '';
+    const dur = 1500, start = performance.now();
+    node.textContent = '0' + suffix;
+    const step = (now) => {
+      const p = Math.min(1, (now - start) / dur);
+      const e = 1 - Math.pow(1 - p, 3);
+      node.textContent = Math.round(target * e) + suffix;
+      if (p < 1) requestAnimationFrame(step); else node.textContent = target + suffix;
+    };
+    requestAnimationFrame(step);
+  }
+
+  renderVals() {
+    const accent = this.props.accent || '#8b5cf6';
+    const hv = String(this.props.heroVariant || '1');
+
+    const colors = {
+      'C#': '#8b5cf6', 'TypeScript': '#3b82f6', 'Vue': '#10b981', 'Go': '#06b6d4',
+      'Rust': '#f59e0b', 'Lua': '#ec4899', 'Astro': '#f97316', 'Python': '#eab308'
+    };
+
+    const archive = [
+      { name: 'BestKeystone', lang: 'Vue', desc: 'WoW Mythic+ analytics platform — flagship.', url: 'https://bestkeystone.com' },
+      { name: 'TeslaMap', lang: 'Vue', desc: 'Live map of my Tesla via a TeslaMate bridge.', url: 'https://car.sindrema.com' },
+      { name: 'HourTracker', lang: 'Vue', desc: 'Time tracking with reporting.', url: 'https://hourtracker.sindrema.com' },
+      { name: 'Matcros', lang: 'Rust', desc: 'Web app backed by a Rust API.', url: 'https://matcros.sindrema.com' },
+      { name: 'PrettyPlease', lang: 'Vue', desc: 'Full-stack web product.', url: 'https://prettyplease.sindrema.com' },
+      { name: 'Running Data', lang: 'Vue', desc: 'Running analytics + route/elevation maps.', url: 'https://running.sindrema.com' },
+      { name: 'Company Search', lang: 'Vue', desc: 'Brønnøysund registry company lookup.', url: 'https://gyril.sindrema.com' },
+      { name: 'Stine & Will', lang: 'Astro', desc: 'Wedding site with its own RSVP API.', url: 'https://keogh.party' },
+      { name: 'ChannelLinkerBot', lang: 'C#', desc: 'Discord bot mirroring channels · ★13.', url: 'https://github.com/sindrema' },
+      { name: 'RoleBot', lang: 'C#', desc: 'Discord roles from the game you play · ★4.', url: 'https://github.com/sindrema' },
+      { name: 'WowChatGrabber', lang: 'C#', desc: 'OCR in-game chat → text-to-speech · ★1.', url: 'https://github.com/sindrema' },
+      { name: 'LiveTranslator', lang: 'Go', desc: 'Real-time translation · ★1.', url: 'https://github.com/sindrema' },
+      { name: 'PlexFileRenamer', lang: 'Go', desc: 'Plex-friendly media renaming.', url: 'https://github.com/sindrema' },
+      { name: 'WA_Addons', lang: 'Lua', desc: 'WoW addons converted from WeakAuras.', url: 'https://github.com/sindrema' },
+      { name: 'Brønnøysund Lookup', lang: 'TypeScript', desc: 'Norwegian company registry demo.', url: 'https://sindrema.com' },
+      { name: 'OMDB Viewer', lang: 'TypeScript', desc: 'Movie database browser.', url: 'https://sindrema.com' },
+      { name: 'Terminal Viewer', lang: 'TypeScript', desc: 'Web terminal UI demo.', url: 'https://sindrema.com' },
+      { name: 'SimHammer', lang: 'TypeScript', desc: 'Browser simulation experiment.', url: 'https://sindrema.com' },
+      { name: 'Memeify Text', lang: 'TypeScript', desc: 'Text → meme generator.', url: 'https://sindrema.com' },
+      { name: 'Trackmania Utils', lang: 'TypeScript', desc: 'Tools for Trackmania.', url: 'https://sindrema.com' },
+      { name: 'YouTube Player', lang: 'TypeScript', desc: 'Custom embedded player.', url: 'https://sindrema.com' },
+      { name: 'WatchDiscord', lang: 'C#', desc: 'Discord watcher utility.', url: 'https://github.com/sindrema' },
+      { name: 'StrongAuras', lang: 'Lua', desc: 'WoW aura pack.', url: 'https://github.com/sindrema' },
+      { name: 'Angular Demo', lang: 'TypeScript', desc: 'Angular playground.', url: 'https://sindrema.com' }
+    ].map((r) => ({ ...r, color: colors[r.lang] || '#64748b' }));
+
+    const langs = ['All', 'C#', 'TypeScript', 'Vue', 'Go', 'Rust', 'Lua', 'Astro'];
+    const al = this.state.activeLang;
+    const q = this.state.query.trim().toLowerCase();
+    const filtered = archive.filter((r) =>
+      (al === 'All' || r.lang === al) &&
+      (!q || r.name.toLowerCase().includes(q) || (r.desc || '').toLowerCase().includes(q))
+    );
+
+    const chipBase = 'cursor:pointer;font-family:Geist Mono,monospace;font-size:12.5px;letter-spacing:.03em;padding:8px 15px;border-radius:999px;transition:all .2s;';
+    const langChips = langs.map((l) => ({
+      label: l,
+      onClick: () => this.setState({ activeLang: l }),
+      style: chipBase + (l === al
+        ? 'background:' + accent + ';color:#fff;border:1px solid ' + accent + ';box-shadow:0 4px 16px rgba(139,92,246,.35)'
+        : 'background:rgba(255,255,255,.04);color:#a7a7ba;border:1px solid rgba(255,255,255,.09)')
+    }));
+
+    return {
+      rootRef: (n) => { this.el = n; },
+      accent,
+      hv1: hv === '1', hv2: hv === '2', hv3: hv === '3',
+      filtered, langChips,
+      query: this.state.query,
+      onSearch: (e) => this.setState({ query: e.target.value }),
+      filteredCount: filtered.length,
+      totalCount: archive.length
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,285 @@
+---
+// Vite raw import — inlines the design file contents as a string at build time.
+import rawHtml from "../design/_raw.html?raw";
+import Layout from "../layouts/Layout.astro";
+import { profile } from "../data/profile";
+import { allRepos, repoStats } from "../data/repos";
+
+// ---- Transform the Claude Design source (Sindre - Landing Page.dc.html) ----
+// We strip the Claude-Design runtime wrappers (<x-dc>, <helmet>, {{ }} bindings,
+// <sc-if>/<sc-for>), keep hero variant 1 (the design's default), and re-author the
+// archive below from real repo data.
+
+function cutScIf(s: string, startMarker: string): string {
+  const i = s.indexOf(startMarker);
+  if (i === -1) return s;
+  const close = s.indexOf("</sc-if>", i);
+  if (close === -1) return s;
+  return s.slice(0, i) + s.slice(close + "</sc-if>".length);
+}
+
+let html = rawHtml.slice(
+  rawHtml.indexOf("</helmet>") + "</helmet>".length,
+  rawHtml.indexOf("</x-dc>"),
+);
+// drop the root wrapper <div> (its styling now lives on <body>)
+html = html.replace(/<div ref="\{\{ rootRef \}\}"[^>]*>/, "");
+html = html.replace(/<\/div>\s*$/, "");
+// keep hero variant 1, remove variants 2 & 3, then unwrap remaining <sc-if>
+html = cutScIf(html, '<sc-if value="{{ hv2 }}"');
+html = cutScIf(html, '<sc-if value="{{ hv3 }}"');
+html = html.replace(/<sc-if[^>]*>/g, "").replace(/<\/sc-if>/g, "");
+
+// split: everything up to the archive, then the footer — the archive is rebuilt from data
+const archiveStart = html.indexOf('<section id="archive"');
+const footerStart = html.indexOf("<footer");
+const headHtml = html.slice(0, archiveStart);
+const footerHtml = html.slice(footerStart);
+
+// ---- Archive data (original public repos only) ----
+const archive = allRepos.filter((r) => !r.fork);
+const total = repoStats.original;
+const langColor: Record<string, string> = {
+  "C#": "#8b5cf6",
+  TypeScript: "#3b82f6",
+  Vue: "#10b981",
+  Go: "#06b6d4",
+  Rust: "#f59e0b",
+  Lua: "#ec4899",
+  Astro: "#f97316",
+  Python: "#eab308",
+  JavaScript: "#eab308",
+  HTML: "#e34c26",
+  CSS: "#06b6d4",
+};
+const colorFor = (l: string) => langColor[l] ?? "#64748b";
+const dist = repoStats.languages.map((l) => ({
+  ...l,
+  pct: Math.round((l.count / total) * 1000) / 10,
+  color: colorFor(l.name),
+}));
+const arcCard =
+  "display:flex; flex-direction:column; gap:8px; border:1px solid rgba(255,255,255,.07); border-radius:13px; background:#0c0c14; padding:18px; transition:transform .18s, border-color .18s";
+---
+
+<Layout
+  title={`${profile.name} — Full-stack Developer & self-hoster`}
+  description={`Full-stack developer & self-hoster in ${profile.location}. ${profile.tagline}`}
+>
+  <!-- Static design (hero, stack, work, platform, open source, experience, lab) -->
+  <Fragment set:html={headHtml} />
+
+  <!-- Archive — re-authored from real GitHub data -->
+  <section id="archive" style="max-width:1180px; margin:0 auto; padding:clamp(70px,9vw,120px) 32px">
+    <div data-reveal style="margin-bottom:36px">
+      <div style="font-family:'Geist Mono',monospace; font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--ac,#8b5cf6); margin-bottom:14px">
+        06 — All projects
+      </div>
+      <h2 style="font-size:clamp(32px,4.5vw,52px); font-weight:700; letter-spacing:-.03em; margin:0 0 12px; color:#fff">
+        The archive
+      </h2>
+      <p style="font-size:16px; color:#9090a4; margin:0; max-width:560px; line-height:1.6">
+        Every original public repo — {total} of them, straight from the GitHub API.
+        C# dominates, then TypeScript, Vue, Go and Rust. Search and filter below.
+      </p>
+    </div>
+
+    <!-- language distribution -->
+    <div data-reveal style="margin-bottom:36px; border:1px solid rgba(255,255,255,.08); border-radius:16px; background:#0c0c14; padding:24px">
+      <div style="font-family:'Geist Mono',monospace; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:#7e7e94; margin-bottom:14px">
+        Language distribution · {total} repos
+      </div>
+      <div style="display:flex; height:14px; border-radius:7px; overflow:hidden; margin-bottom:16px">
+        {dist.map((l) => <div style={`width:${l.pct}%; background:${l.color}`} title={`${l.name} ${l.count}`}></div>)}
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:16px; font-family:'Geist Mono',monospace; font-size:12.5px; color:#a0a0b4">
+        {dist.map((l) => (
+          <span style="display:inline-flex; align-items:center; gap:7px">
+            <span style={`width:9px; height:9px; border-radius:2px; background:${l.color}`}></span>{l.name} {l.count}
+          </span>
+        ))}
+      </div>
+    </div>
+
+    <!-- controls -->
+    <div data-reveal style="display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; margin-bottom:22px">
+      <div style="position:relative; flex:1 1 260px; max-width:360px">
+        <svg style="position:absolute; left:14px; top:50%; transform:translateY(-50%); pointer-events:none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6b6b80" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4-4"></path></svg>
+        <input id="repo-search" type="text" placeholder="Search repos…" autocomplete="off" />
+      </div>
+      <div class="lang-chips">
+        <button class="lang-chip active" data-lang="All">All</button>
+        {repoStats.languages.map((l) => (
+          <button class="lang-chip" data-lang={l.name}>{l.name} <span class="c">{l.count}</span></button>
+        ))}
+      </div>
+    </div>
+
+    <div style="font-family:'Geist Mono',monospace; font-size:12.5px; color:#7e7e94; margin-bottom:16px">
+      <span id="repo-count">{archive.length}</span> of <span>{archive.length}</span> shown
+    </div>
+
+    <div id="repo-grid" style="display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:14px">
+      {archive.map((r) => (
+        <a
+          href={r.url}
+          target="_blank"
+          rel="noopener"
+          class="arc"
+          data-lang={r.language}
+          data-name={`${r.name} ${r.description} ${r.language}`.toLowerCase()}
+          style={arcCard}
+          style-hover="transform:translateY(-3px); border-color:rgba(139,92,246,.4)"
+        >
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px">
+            <span style="font-weight:600; font-size:15.5px; color:#fff; word-break:break-word">{r.name}</span>
+            <span style="color:#5b5b70; font-size:13px">↗</span>
+          </div>
+          <p style="font-size:13px; color:#8e8ea4; line-height:1.5; margin:0; min-height:34px; text-wrap:pretty">{r.description}</p>
+          <div style="display:inline-flex; align-items:center; gap:7px; font-family:'Geist Mono',monospace; font-size:11.5px; color:#9090a4; margin-top:2px">
+            <span style={`width:9px; height:9px; border-radius:2px; background:${colorFor(r.language)}`}></span>{r.language}
+            {r.stars ? <span style="color:#facc15; margin-left:4px">★ {r.stars}</span> : null}
+          </div>
+        </a>
+      ))}
+    </div>
+    <p id="repo-empty" hidden style="font-family:'Geist Mono',monospace; font-size:13px; color:#7e7e94; margin-top:20px">
+      No repos match that filter.
+    </p>
+  </section>
+
+  <!-- Footer (from the design) -->
+  <Fragment set:html={footerHtml} />
+</Layout>
+
+<style>
+  /* Archive controls (authored here; the rest of the page is self-styled inline) */
+  #repo-search {
+    width: 100%;
+    background: #0c0c14;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    color: #e9e9f2;
+    font-size: 14px;
+    padding: 11px 14px 11px 40px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  #repo-search:focus {
+    border-color: var(--ac, #8b5cf6);
+  }
+  .lang-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .lang-chip {
+    cursor: pointer;
+    font-family: "Geist Mono", monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.03em;
+    padding: 8px 15px;
+    border-radius: 999px;
+    transition: all 0.2s;
+    background: rgba(255, 255, 255, 0.04);
+    color: #a7a7ba;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+  }
+  .lang-chip .c {
+    opacity: 0.55;
+  }
+  .lang-chip:hover {
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+  .lang-chip.active {
+    background: var(--ac, #8b5cf6);
+    color: #fff;
+    border-color: var(--ac, #8b5cf6);
+    box-shadow: 0 4px 16px rgba(139, 92, 246, 0.35);
+  }
+</style>
+
+<script>
+  // ---- Scroll reveal ----
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) {
+          e.target.setAttribute("data-in", "");
+          io.unobserve(e.target);
+        }
+      }
+    },
+    { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
+  );
+  document.querySelectorAll("[data-reveal]:not([data-in])").forEach((n) => io.observe(n));
+
+  // ---- Count-up stats ----
+  function countUp(node: Element) {
+    const target = parseFloat(node.getAttribute("data-count") || "0");
+    const suffix = node.getAttribute("data-suffix") || "";
+    const dur = 1500;
+    const start = performance.now();
+    const step = (now: number) => {
+      const p = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      node.textContent = Math.round(target * eased) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+      else node.textContent = target + suffix;
+    };
+    requestAnimationFrame(step);
+  }
+  const countObs = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) {
+          countUp(e.target);
+          countObs.unobserve(e.target);
+        }
+      }
+    },
+    { threshold: 0.5 },
+  );
+  document.querySelectorAll("[data-count]").forEach((n) => countObs.observe(n));
+
+  // ---- Generic hover (replicates the design's style-hover attribute) ----
+  document.querySelectorAll<HTMLElement>("[style-hover]").forEach((el) => {
+    const base = el.getAttribute("style") || "";
+    const hover = el.getAttribute("style-hover") || "";
+    el.addEventListener("mouseenter", () => el.setAttribute("style", base + ";" + hover));
+    el.addEventListener("mouseleave", () => el.setAttribute("style", base));
+  });
+
+  // ---- Archive search + language filter ----
+  const search = document.getElementById("repo-search") as HTMLInputElement | null;
+  const chips = Array.from(document.querySelectorAll<HTMLButtonElement>(".lang-chip"));
+  const cards = Array.from(document.querySelectorAll<HTMLAnchorElement>("#repo-grid .arc"));
+  const countEl = document.getElementById("repo-count");
+  const emptyEl = document.getElementById("repo-empty");
+  let activeLang = "All";
+
+  function applyFilter() {
+    const q = (search?.value || "").trim().toLowerCase();
+    let shown = 0;
+    for (const card of cards) {
+      const matchLang = activeLang === "All" || card.dataset.lang === activeLang;
+      const matchText = q === "" || (card.dataset.name || "").includes(q);
+      const show = matchLang && matchText;
+      card.style.display = show ? "" : "none";
+      if (show) shown++;
+    }
+    if (countEl) countEl.textContent = String(shown);
+    if (emptyEl) emptyEl.hidden = shown !== 0;
+  }
+
+  search?.addEventListener("input", applyFilter);
+  for (const chip of chips) {
+    chip.addEventListener("click", () => {
+      chips.forEach((c) => c.classList.remove("active"));
+      chip.classList.add("active");
+      activeLang = chip.dataset.lang || "All";
+      applyFilter();
+    });
+  }
+</script>
