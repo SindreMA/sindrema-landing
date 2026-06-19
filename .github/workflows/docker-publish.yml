@@ -11,8 +11,7 @@ env:
   REGISTRY: registry.k8s.sindrema.com
   IMAGE_NAME: images/sindrema-landing
   K8S_REPO: SindreMA/sindre-k8s
-  # New app in the homepage namespace. If you'd rather replace the existing
-  # sindrema.com homepage, point this at manifests/homepage/homepage-deployment.yaml.
+  # sindrema-landing serves sindrema.com (the old homepage-web moved to old.sindrema.com).
   K8S_DEPLOYMENT_PATH: manifests/homepage/sindrema-landing-deployment.yaml
 
 jobs:
